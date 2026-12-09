@@ -8,6 +8,7 @@
 
 import { fetchFromConsole } from "../lib/client.js";
 import { getCustomerId } from "../lib/config.js";
+import { isLiveDeployment } from "../lib/environment.js";
 import type { SiteConfig } from "../client/types.js";
 
 /**
@@ -29,5 +30,7 @@ export async function fetchSiteConfig(): Promise<SiteConfig> {
 
   if (!r?.siteConfig) return fallback;
 
-  return { ...r.siteConfig, consoleUrl, customerId: getCustomerId() };
+  // 운영 배포가 아니면 GA4 측정 ID 를 비운다 (v0.18.0) — 로컬 · 프리뷰 접속이 GA4 원본에 섞이지 않게.
+  const ga4MeasurementId = isLiveDeployment() ? r.siteConfig.ga4MeasurementId : null;
+  return { ...r.siteConfig, ga4MeasurementId, consoleUrl, customerId: getCustomerId() };
 }

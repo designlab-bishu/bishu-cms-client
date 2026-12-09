@@ -3,6 +3,25 @@
 사이트는 `github:designlab-bishu/bishu-cms-client#vX.Y.Z` 태그로 설치한다.
 응답 형태는 **더하기만 하고 빼지 않는다** (콘솔 API-P-30) — minor 올림은 사이트 코드를 고치지 않아도 동작한다.
 
+## v0.18.0 — 2026-12-09
+
+개발 접속을 집계에서 뺀다. 사이트 코드는 고치지 않아도 된다 — 패키지만 올리면 따라온다.
+
+### 바뀐 것
+- **GA4 태그는 운영 배포에서만 심는다.** `fetchSiteConfig()` 가 운영이 아니면 `ga4MeasurementId` 를 `null` 로 돌려준다.
+  `<BishuWidgets />` 는 localhost · 사설 IP · `*.vercel.app` 에서 한 번 더 거른다(로컬 `next start` 대비).
+- **사용량 집계(`trackPopupEvent` · `incrementPostViewCount`)는 운영 배포에서만 콘솔로 보낸다.** 로컬 · 프리뷰에서는 아무 일도 하지 않는다.
+  콘솔은 사이트 서버의 요청만 받아 운영 · 개발을 가를 수 없어 /usage · 청구 근거에 섞였다.
+- 운영 판별: `BISHU_ANALYTICS=on|off` → Vercel `VERCEL_ENV === "production"` → 그 밖 `NODE_ENV === "production"`.
+
+### 추가
+- `isLiveDeployment()` · `isDevHost()` 를 내보낸다.
+
+### 사이트 쪽에서 할 일
+- 태그를 `#v0.18.0` 으로 올리고 다시 배포한다. 끝.
+- Vercel 이 아닌 곳에 운영을 띄우는 사이트는 `NODE_ENV=production` 으로 돌고 있는지 확인한다(아니면 `BISHU_ANALYTICS=on`).
+- 도메인을 붙이기 전 `*.vercel.app` 주소로만 공개 중인 사이트는 그동안 GA4 가 꺼진다 — 사용량 집계는 그대로 돈다.
+
 ## v0.17.0 — 2026-10-26
 
 폼 제출 공용 함수를 더한다. 뺀 것 · 바뀐 것은 없다 — 패키지만 올려도 기존 제출은 그대로 동작한다.

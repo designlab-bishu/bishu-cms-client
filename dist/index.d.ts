@@ -22,6 +22,7 @@ export { fetchBoards, fetchBoardBySlug, fetchPosts, fetchPost } from "./data/boa
 export { fetchFormBySlug } from "./data/forms.js";
 export { fetchActivePopups } from "./data/popups.js";
 export { fetchSiteConfig } from "./data/site-config.js";
+export { isLiveDeployment, isDevHost } from "./lib/environment.js";
 export { fetchReservationsByMonth, fetchReservationsByDate, } from "./data/reservations.js";
 export { createSubmission, SubmissionError } from "./actions/submit.js";
 export { submitCmsForm } from "./actions/submit-form.js";

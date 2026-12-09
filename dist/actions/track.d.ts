@@ -11,6 +11,9 @@ import type { PopupEventType } from "../types.js";
  *
  * `popupId` 를 주면 고객사 합계에 더해 `popups/{id}/stats/{날짜}` 에 팝업별로도
  * 쌓인다 (POP-P-94). 생략하면 합계만 — 옛 호출과 호환된다.
+ *
+ * 운영 배포가 아니면(로컬 · 프리뷰) **보내지 않는다** (v0.18.0 · `isLiveDeployment`).
+ * 콘솔은 사이트 서버가 보내는 요청만 받아 운영 · 개발을 가를 수 없다.
  */
 export declare function trackPopupEvent(eventType: PopupEventType, popupId?: string): Promise<void>;
 export declare function incrementPostViewCount(boardId: string, postId: string): Promise<void>;

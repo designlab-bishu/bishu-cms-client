@@ -7,6 +7,7 @@
  */
 import { fetchFromConsole } from "../lib/client.js";
 import { getCustomerId } from "../lib/config.js";
+import { isLiveDeployment } from "../lib/environment.js";
 /**
  * 조회 실패 시 **위젯을 심지 않는 안전한 기본값**을 반환한다.
  * 콘솔 장애로 챗봇이 잠깐 안 뜨는 편이, 페이지가 죽는 것보다 낫다.
@@ -22,5 +23,7 @@ export async function fetchSiteConfig() {
     const r = await fetchFromConsole({ resource: "siteConfig" });
     if (!r?.siteConfig)
         return fallback;
-    return { ...r.siteConfig, consoleUrl, customerId: getCustomerId() };
+    // 운영 배포가 아니면 GA4 측정 ID 를 비운다 (v0.18.0) — 로컬 · 프리뷰 접속이 GA4 원본에 섞이지 않게.
+    const ga4MeasurementId = isLiveDeployment() ? r.siteConfig.ga4MeasurementId : null;
+    return { ...r.siteConfig, ga4MeasurementId, consoleUrl, customerId: getCustomerId() };
 }
