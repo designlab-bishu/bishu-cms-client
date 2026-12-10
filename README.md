@@ -34,6 +34,14 @@ CMS_API_KEY=bcs_...                              # 고객사 API 키 (콘솔 →
 
 콘솔 API 로만 통신한다 (v0.10.0~). Firebase 서비스 계정 키는 넣지 않는다.
 
+GA4 태그와 사용량 집계(`trackPopupEvent` · `incrementPostViewCount`)는 **운영 배포에서만** 돈다 (v0.18.0~).
+Vercel 은 `VERCEL_ENV=production` 일 때, 그 밖은 `NODE_ENV=production` 일 때다. 로컬 `next dev` · 프리뷰는 보내지 않는다.
+GA4 는 브라우저에서 localhost · 사설 IP · `*.vercel.app` 도 한 번 더 거른다. 자체 호스팅 등에서 직접 정하려면:
+
+```bash
+BISHU_ANALYTICS=on   # 또는 off — 위 판별보다 이긴다
+```
+
 ## 사용
 
 ### 조회 (서버 컴포넌트)

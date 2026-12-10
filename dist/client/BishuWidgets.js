@@ -14,6 +14,7 @@
 import { useEffect } from "react";
 import { classifyEntry, encodeEntry, ENTRY_COOKIE } from "../lib/entry-source.js";
 import { DEVICE_COOKIE, detectBrowserDevice } from "../lib/device.js";
+import { isDevHost } from "../lib/environment.js";
 function injectScript(attrs, inline) {
     const el = document.createElement("script");
     for (const [k, v] of Object.entries(attrs))
@@ -26,8 +27,11 @@ function injectScript(attrs, inline) {
 export function BishuWidgets({ config }) {
     const { customerId, chatbotEnabled, ga4MeasurementId, consoleUrl } = config ?? {};
     // ── GA4 ──
+    // 측정 ID 는 운영 배포에서만 온다(fetchSiteConfig). localhost · 사설 IP · *.vercel.app 은 여기서 한 번 더 거른다 (v0.18.0).
     useEffect(() => {
         if (!ga4MeasurementId)
+            return;
+        if (isDevHost(window.location.hostname))
             return;
         const loader = injectScript({
             src: `https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}`,
